@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "rust",
+    "name": "Rust",
+    "accentColor": "#F97316",
+    "badgeBg": "rgba(249, 115, 22, 0.12)",
+    "badgeBorder": "rgba(249, 115, 22, 0.30)",
+    "description": "Seguridad de memoria sin garbage collector y rendimiento nativo."
+  },
+  {
+    "slug": "go",
+    "name": "Go",
+    "accentColor": "#38BDF8",
+    "badgeBg": "rgba(56, 189, 248, 0.12)",
+    "badgeBorder": "rgba(56, 189, 248, 0.30)",
+    "description": "Binarios estáticos simples, compilación rápida y concurrencia ligera."
+  },
+  {
+    "slug": "zig",
+    "name": "Zig",
+    "accentColor": "#FACC15",
+    "badgeBg": "rgba(250, 204, 21, 0.12)",
+    "badgeBorder": "rgba(250, 204, 21, 0.30)",
+    "description": "Control manual de memoria, cero dependencias ocultas y velocidad extrema."
+  },
+  {
+    "slug": "cpp",
+    "name": "C++",
+    "accentColor": "#60A5FA",
+    "badgeBg": "rgba(96, 165, 250, 0.12)",
+    "badgeBorder": "rgba(96, 165, 250, 0.30)",
+    "description": "Optimización de bajo nivel y máximo aprovechamiento del hardware."
+  },
+  {
+    "slug": "c",
+    "name": "C",
+    "accentColor": "#94A3B8",
+    "badgeBg": "rgba(148, 163, 184, 0.12)",
+    "badgeBorder": "rgba(148, 163, 184, 0.30)",
+    "description": "Minima huella en memoria y ejecución directa sobre el sistema operativo."
+  }
+]

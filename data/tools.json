@@ -1,0 +1,183 @@
+[
+  {
+    "slug": "ripgrep",
+    "name": "Ripgrep",
+    "command": "rg",
+    "tagline": "Herramienta de búsqueda recursiva orientada a líneas que respeta .gitignore por defecto.",
+    "description": "Escrito en Rust sobre su propio motor de expresiones regulares, ripgrep combina paralelismo multi-hilo, instrucciones SIMD y mapeo de memoria para buscar en directorios enormes sin sobrecarga de recolección de basura.",
+    "language": "rust",
+    "category": "cli-terminal",
+    "replaces": ["GNU grep", "ack"],
+    "speedupBadge": "10x más rápido",
+    "benchmark": {
+      "metricLabel": "Búsqueda regex en repo grande",
+      "toolTime": "0.12s",
+      "originalTime": "1.42s",
+      "originalName": "GNU grep",
+      "ratioPercent": 8
+    },
+    "advantages": [
+      "Respeta automáticamente .gitignore e ignora archivos ocultos o binarios.",
+      "Recorrido paralelo de directorios aprovechando todos los núcleos de la CPU.",
+      "Binario nativo único sin dependencias de runtime.",
+      "Soporte para SIMD y PCRE2 cuando se requieren regex avanzadas."
+    ],
+    "specs": {
+      "license": "MIT / Unlicense",
+      "platforms": ["Linux", "macOS", "Windows"],
+      "githubStars": 48200,
+      "repoUrl": "https://github.com/BurntSushi/ripgrep",
+      "websiteUrl": "https://github.com/BurntSushi/ripgrep"
+    },
+    "install": [
+      { "label": "Homebrew", "command": "brew install ripgrep" },
+      { "label": "Cargo", "command": "cargo install ripgrep" },
+      { "label": "APT", "command": "sudo apt install ripgrep" }
+    ],
+    "relatedSlugs": ["fd", "ruff"]
+  },
+  {
+    "slug": "biome",
+    "name": "Biome",
+    "tagline": "Formateador, linter y toolchain todo en uno para JavaScript, TypeScript, JSON y CSS.",
+    "description": "Construido en Rust desde cero, Biome unifica el formateo y el análisis estático en un solo binario con AST compartido, eliminando la lentitud y los conflictos de configuración entre múltiples herramientas en Node.js.",
+    "language": "rust",
+    "category": "bundlers-linters",
+    "replaces": ["ESLint", "Prettier"],
+    "speedupBadge": "25x más rápido",
+    "benchmark": {
+      "metricLabel": "Formateo y lint de 1,500 archivos TS",
+      "toolTime": "0.35s",
+      "originalTime": "8.90s",
+      "originalName": "ESLint + Prettier",
+      "ratioPercent": 4
+    },
+    "advantages": [
+      "Reemplaza dos herramientas separadas con una sola configuración biome.json.",
+      "Diagnósticos claros en terminal con sugerencias de corrección exacta.",
+      "97% de compatibilidad directa con las reglas de formato de Prettier.",
+      "Procesamiento paralelo con mínimo consumo de memoria en CI."
+    ],
+    "specs": {
+      "license": "MIT / Apache-2.0",
+      "platforms": ["Linux", "macOS", "Windows"],
+      "githubStars": 16500,
+      "repoUrl": "https://github.com/biomejs/biome",
+      "websiteUrl": "https://biomejs.dev"
+    },
+    "install": [
+      { "label": "pnpm", "command": "pnpm add -D -E @biomejs/biome" },
+      { "label": "Homebrew", "command": "brew install biome" },
+      { "label": "Cargo", "command": "cargo install biome" }
+    ],
+    "relatedSlugs": ["ruff", "bun"]
+  },
+  {
+    "slug": "bun",
+    "name": "Bun",
+    "tagline": "Runtime de JavaScript/TypeScript, bundler, test runner y gestor de paquetes todo en uno.",
+    "description": "Desarrollado en Zig sobre el motor JavaScriptCore de Apple, Bun está diseñado para ofrecer tiempos de arranque casi instantáneos, instalación de paquetes ultra veloz y ejecución nativa de TypeScript y JSX.",
+    "language": "zig",
+    "category": "web-runtimes",
+    "replaces": ["Node.js", "npm"],
+    "speedupBadge": "4x arranque",
+    "benchmark": {
+      "metricLabel": "Arranque de servidor HTTP + instalación",
+      "toolTime": "0.18s",
+      "originalTime": "0.75s",
+      "originalName": "Node.js + npm",
+      "ratioPercent": 24
+    },
+    "advantages": [
+      "Ejecuta archivos .ts y .tsx directamente sin pasos previos de transpilación.",
+      "Incluye bundler, test runner compatible con Jest y gestor de paquetes.",
+      "Alta compatibilidad con las APIs estándar de Node.js y Web APIs.",
+      "Instalación de dependencias mediante llamadas directas al sistema operativo."
+    ],
+    "specs": {
+      "license": "MIT",
+      "platforms": ["Linux", "macOS", "Windows"],
+      "githubStars": 74800,
+      "repoUrl": "https://github.com/oven-sh/bun",
+      "websiteUrl": "https://bun.sh"
+    },
+    "install": [
+      { "label": "cURL", "command": "curl -fsSL https://bun.sh/install | bash" },
+      { "label": "Homebrew", "command": "brew install oven-sh/bun/bun" },
+      { "label": "npm", "command": "npm install -g bun" }
+    ],
+    "relatedSlugs": ["biome", "caddy"]
+  },
+  {
+    "slug": "caddy",
+    "name": "Caddy",
+    "tagline": "Servidor web HTTP/2 y HTTP/3 moderno con HTTPS automático por defecto.",
+    "description": "Escrito en Go, Caddy gestiona automáticamente la emisión y renovación de certificados TLS mediante Let's Encrypt, ofreciendo un archivo Caddyfile limpio y seguridad de memoria sin configuración compleja.",
+    "language": "go",
+    "category": "web-runtimes",
+    "replaces": ["Nginx", "Apache"],
+    "speedupBadge": "-60% RAM",
+    "benchmark": {
+      "metricLabel": "Configuración y despliegue con TLS",
+      "toolTime": "3 líneas",
+      "originalTime": "45+ líneas",
+      "originalName": "Nginx + Certbot",
+      "ratioPercent": 15
+    },
+    "advantages": [
+      "HTTPS automático sin scripts externos ni cronjobs de renovación.",
+      "Sintaxis declarativa mínima frente a configuraciones tradicionales extensas.",
+      "Binario único compilado en Go sin dependencias dinámicas del sistema.",
+      "Soporte nativo para reverse proxy, HTTP/3 y API de administración JSON."
+    ],
+    "specs": {
+      "license": "Apache-2.0",
+      "platforms": ["Linux", "macOS", "Windows", "Docker"],
+      "githubStars": 58900,
+      "repoUrl": "https://github.com/caddyserver/caddy",
+      "websiteUrl": "https://caddyserver.com"
+    },
+    "install": [
+      { "label": "Homebrew", "command": "brew install caddy" },
+      { "label": "APT", "command": "sudo apt install caddy" },
+      { "label": "Docker", "command": "docker run -d -p 80:80 -p 443:443 caddy" }
+    ],
+    "relatedSlugs": ["bun", "ripgrep"]
+  },
+  {
+    "slug": "ruff",
+    "name": "Ruff",
+    "tagline": "Linter y formateador de Python extremadamente rápido escrito en Rust.",
+    "description": "Ruff reimplementa decenas de reglas de Flake8, isort, pyupgrade y el formato de Black en Rust, logrando analizar proyectos completos de Python en milisegundos con soporte para auto-corrección.",
+    "language": "rust",
+    "category": "bundlers-linters",
+    "replaces": ["Flake8", "Black"],
+    "speedupBadge": "100x más rápido",
+    "benchmark": {
+      "metricLabel": "Lint completo en codebase de CPython",
+      "toolTime": "0.24s",
+      "originalTime": "24.5s",
+      "originalName": "Flake8",
+      "ratioPercent": 2
+    },
+    "advantages": [
+      "De 10 a 100 veces más rápido que linters tradicionales escritos en Python.",
+      "Reemplaza Flake8, Black, isort y pydocstyle en una sola herramienta.",
+      "Caché integrada para evitar reanalizar archivos sin cambios.",
+      "Integración directa con pyproject.toml y editores vía LSP nativo."
+    ],
+    "specs": {
+      "license": "MIT",
+      "platforms": ["Linux", "macOS", "Windows"],
+      "githubStars": 33400,
+      "repoUrl": "https://github.com/astral-sh/ruff",
+      "websiteUrl": "https://docs.astral.sh/ruff"
+    },
+    "install": [
+      { "label": "uv", "command": "uv tool install ruff" },
+      { "label": "pip", "command": "pip install ruff" },
+      { "label": "Homebrew", "command": "brew install ruff" }
+    ],
+    "relatedSlugs": ["biome", "ripgrep"]
+  }
+]

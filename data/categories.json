@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "cli-terminal",
+    "name": "CLI & Terminal",
+    "description": "Utilidades de línea de comandos, búsqueda y shells ultrarrápidos."
+  },
+  {
+    "slug": "bundlers-linters",
+    "name": "Bundlers & Linters",
+    "description": "Compiladores, formateadores y analizadores de código de alta velocidad."
+  },
+  {
+    "slug": "web-runtimes",
+    "name": "Web & Runtimes",
+    "description": "Entornos de ejecución, servidores HTTP y proxies modernos."
+  },
+  {
+    "slug": "database-infra",
+    "name": "Database & Infra",
+    "description": "Motores de datos, contenedores y herramientas de infraestructura."
+  },
+  {
+    "slug": "system-utils",
+    "name": "System Utils",
+    "description": "Monitores de sistema, gestores de archivos y herramientas del SO."
+  }
+]
