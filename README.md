@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+# Rewrit
 
-First, run the development server:
+Aplicación web fullstack con Next.js, TypeScript y Tailwind CSS.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+</div>
+
+## Convención de commits
+
+Formato:
+
+```text
+<emoji> <tipo>(<alcance opcional>): <descripción breve>
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Descripción en infinitivo o imperativo, en minúscula y sin punto final.
+- Máximo ~72 caracteres.
+- Un commit = un cambio lógico.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+<div align="center">
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Tipo       | Emoji | Uso                                                 |
+| ---------- | :---: | --------------------------------------------------- |
+| `feat`     |  ✨   | Nueva funcionalidad.                                |
+| `fix`      |  🐛   | Corrección de un error.                             |
+| `hotfix`   |  🚑   | Corrección urgente en producción.                   |
+| `refactor` |  ♻️   | Reestructurar código sin cambiar su comportamiento. |
+| `chore`    |  🔧   | Mantenimiento, configuración, dependencias.         |
+| `release`  |  🚀   | Publicar una versión o desplegar.                   |
+| `docs`     |  📝   | Documentación.                                      |
+| `style`    |  🎨   | Formato o estilos/UI (sin cambiar lógica).          |
+| `test`     |  ✅   | Añadir o actualizar pruebas.                        |
+| `perf`     |  ⚡   | Mejorar rendimiento.                                |
 
-## Learn More
+</div>
 
-To learn more about Next.js, take a look at the following resources:
+### Ejemplos
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+✨ feat(form): añadir formulario de contacto
+🐛 fix(email-validation): corregir validación del correo electrónico
+📝 docs(readme): actualizar instrucciones de instalación
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Licencia
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Distribuido bajo la licencia [MIT](./LICENSE).
