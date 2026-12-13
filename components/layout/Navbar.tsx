@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { BorderBeam } from '../ui/border-beam'
 import { GitHubIcon, XIcon } from '../icons/SocialIcons'
 
 export default function Navbar() {
@@ -9,10 +10,13 @@ export default function Navbar() {
           RW
         </Link>
         <nav className="flex items-center space-x-4 text-sm">
-          <Link href="/" className="relative isolate inline-flex overflow-hidden rounded-sm p-px">
-            <span className="absolute -inset-full animate-[spin_5s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_285deg,#fff_340deg,transparent_360deg)]" />
-            <span className="relative z-10 rounded-sm bg-black px-2 py-1 font-bold">
-              + Contribuir
+          <Link
+            href="/"
+            className="group relative isolate inline-flex rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/40"
+          >
+            <BorderBeam duration={6} className="z-20" />
+            <span className="relative z-10 rounded-2xl bg-black px-2 py-1 font-bold">
+              🚀 Contribuir
             </span>
           </Link>
           <Link href="">
