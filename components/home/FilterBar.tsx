@@ -1,9 +1,10 @@
-import ToolCard from '../tools/ToolCard'
+import { getTools } from '@/lib/tools'
+import ToolsGrid from './ToolsGrid'
 
 export default function FilterBar() {
   return (
     <section className="w-full">
-      <ToolCard />
+      <ToolsGrid tools={getTools()} />
     </section>
   )
 }

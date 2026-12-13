@@ -1,44 +1,8 @@
 [
   {
-    "slug": "ripgrep",
-    "name": "Ripgrep",
-    "command": "rg",
-    "tagline": "Herramienta de búsqueda recursiva orientada a líneas que respeta .gitignore por defecto.",
-    "description": "Escrito en Rust sobre su propio motor de expresiones regulares, ripgrep combina paralelismo multi-hilo, instrucciones SIMD y mapeo de memoria para buscar en directorios enormes sin sobrecarga de recolección de basura.",
-    "language": "rust",
-    "category": "cli-terminal",
-    "replaces": ["GNU grep", "ack"],
-    "speedupBadge": "10x más rápido",
-    "benchmark": {
-      "metricLabel": "Búsqueda regex en repo grande",
-      "toolTime": "0.12s",
-      "originalTime": "1.42s",
-      "originalName": "GNU grep",
-      "ratioPercent": 8
-    },
-    "advantages": [
-      "Respeta automáticamente .gitignore e ignora archivos ocultos o binarios.",
-      "Recorrido paralelo de directorios aprovechando todos los núcleos de la CPU.",
-      "Binario nativo único sin dependencias de runtime.",
-      "Soporte para SIMD y PCRE2 cuando se requieren regex avanzadas."
-    ],
-    "specs": {
-      "license": "MIT / Unlicense",
-      "platforms": ["Linux", "macOS", "Windows"],
-      "githubStars": 48200,
-      "repoUrl": "https://github.com/BurntSushi/ripgrep",
-      "websiteUrl": "https://github.com/BurntSushi/ripgrep"
-    },
-    "install": [
-      { "label": "Homebrew", "command": "brew install ripgrep" },
-      { "label": "Cargo", "command": "cargo install ripgrep" },
-      { "label": "APT", "command": "sudo apt install ripgrep" }
-    ],
-    "relatedSlugs": ["fd", "ruff"]
-  },
-  {
     "slug": "biome",
     "name": "Biome",
+    "logo": "/logos/biome.svg",
     "tagline": "Formateador, linter y toolchain todo en uno para JavaScript, TypeScript, JSON y CSS.",
     "description": "Construido en Rust desde cero, Biome unifica el formateo y el análisis estático en un solo binario con AST compartido, eliminando la lentitud y los conflictos de configuración entre múltiples herramientas en Node.js.",
     "language": "rust",
@@ -68,13 +32,14 @@
     "install": [
       { "label": "pnpm", "command": "pnpm add -D -E @biomejs/biome" },
       { "label": "Homebrew", "command": "brew install biome" },
-      { "label": "Cargo", "command": "cargo install biome" }
+      { "label": "Standalone", "command": "curl -fsSL https://biomejs.dev/install | bash" }
     ],
     "relatedSlugs": ["ruff", "bun"]
   },
   {
     "slug": "bun",
     "name": "Bun",
+    "logo": "/logos/bun.svg",
     "tagline": "Runtime de JavaScript/TypeScript, bundler, test runner y gestor de paquetes todo en uno.",
     "description": "Desarrollado en Zig sobre el motor JavaScriptCore de Apple, Bun está diseñado para ofrecer tiempos de arranque casi instantáneos, instalación de paquetes ultra veloz y ejecución nativa de TypeScript y JSX.",
     "language": "zig",
@@ -102,82 +67,37 @@
       "websiteUrl": "https://bun.sh"
     },
     "install": [
-      { "label": "cURL", "command": "curl -fsSL https://bun.sh/install | bash" },
+      { "label": "cURL", "command": "curl -fsSL https://bun.com/install | bash" },
       { "label": "Homebrew", "command": "brew install oven-sh/bun/bun" },
       { "label": "npm", "command": "npm install -g bun" }
     ],
     "relatedSlugs": ["biome", "caddy"]
   },
   {
-    "slug": "caddy",
-    "name": "Caddy",
-    "tagline": "Servidor web HTTP/2 y HTTP/3 moderno con HTTPS automático por defecto.",
-    "description": "Escrito en Go, Caddy gestiona automáticamente la emisión y renovación de certificados TLS mediante Let's Encrypt, ofreciendo un archivo Caddyfile limpio y seguridad de memoria sin configuración compleja.",
-    "language": "go",
-    "category": "web-runtimes",
-    "replaces": ["Nginx", "Apache"],
-    "speedupBadge": "-60% RAM",
-    "benchmark": {
-      "metricLabel": "Configuración y despliegue con TLS",
-      "toolTime": "3 líneas",
-      "originalTime": "45+ líneas",
-      "originalName": "Nginx + Certbot",
-      "ratioPercent": 15
-    },
-    "advantages": [
-      "HTTPS automático sin scripts externos ni cronjobs de renovación.",
-      "Sintaxis declarativa mínima frente a configuraciones tradicionales extensas.",
-      "Binario único compilado en Go sin dependencias dinámicas del sistema.",
-      "Soporte nativo para reverse proxy, HTTP/3 y API de administración JSON."
-    ],
-    "specs": {
-      "license": "Apache-2.0",
-      "platforms": ["Linux", "macOS", "Windows", "Docker"],
-      "githubStars": 58900,
-      "repoUrl": "https://github.com/caddyserver/caddy",
-      "websiteUrl": "https://caddyserver.com"
-    },
-    "install": [
-      { "label": "Homebrew", "command": "brew install caddy" },
-      { "label": "APT", "command": "sudo apt install caddy" },
-      { "label": "Docker", "command": "docker run -d -p 80:80 -p 443:443 caddy" }
-    ],
-    "relatedSlugs": ["bun", "ripgrep"]
-  },
-  {
-    "slug": "ruff",
-    "name": "Ruff",
-    "tagline": "Linter y formateador de Python extremadamente rápido escrito en Rust.",
-    "description": "Ruff reimplementa decenas de reglas de Flake8, isort, pyupgrade y el formato de Black en Rust, logrando analizar proyectos completos de Python en milisegundos con soporte para auto-corrección.",
+    "slug": "starship",
+    "name": "Starship",
+    "tagline": "Prompt minimalista, rápido y altamente personalizable para cualquier shell.",
+    "description": "Escrito en Rust, Starship muestra contexto útil del directorio actual, como Git, lenguajes y entornos, con una configuración unificada compatible con diferentes shells.",
     "language": "rust",
-    "category": "bundlers-linters",
-    "replaces": ["Flake8", "Black"],
-    "speedupBadge": "100x más rápido",
-    "benchmark": {
-      "metricLabel": "Lint completo en codebase de CPython",
-      "toolTime": "0.24s",
-      "originalTime": "24.5s",
-      "originalName": "Flake8",
-      "ratioPercent": 2
-    },
+    "category": "cli-terminal",
+    "replaces": ["Powerlevel10k", "Oh My Zsh themes"],
     "advantages": [
-      "De 10 a 100 veces más rápido que linters tradicionales escritos en Python.",
-      "Reemplaza Flake8, Black, isort y pydocstyle en una sola herramienta.",
-      "Caché integrada para evitar reanalizar archivos sin cambios.",
-      "Integración directa con pyproject.toml y editores vía LSP nativo."
+      "Funciona con múltiples shells mediante una única configuración.",
+      "Mantiene una salida rápida incluso en repositorios grandes.",
+      "Permite personalizar módulos y formatos desde un archivo TOML.",
+      "Soporta contexto de Git, runtimes, contenedores y entornos."
     ],
     "specs": {
-      "license": "MIT",
+      "license": "ISC",
       "platforms": ["Linux", "macOS", "Windows"],
-      "githubStars": 33400,
-      "repoUrl": "https://github.com/astral-sh/ruff",
-      "websiteUrl": "https://docs.astral.sh/ruff"
+      "repoUrl": "https://github.com/starship/starship",
+      "websiteUrl": "https://starship.rs"
     },
     "install": [
-      { "label": "uv", "command": "uv tool install ruff" },
-      { "label": "pip", "command": "pip install ruff" },
-      { "label": "Homebrew", "command": "brew install ruff" }
+      { "label": "curl", "command": "curl -sS https://starship.rs/install.sh | sh" },
+      { "label": "Homebrew", "command": "brew install starship" },
+      { "label": "Winget", "command": "winget install --id Starship.Starship" }
     ],
-    "relatedSlugs": ["biome", "ripgrep"]
+    "relatedSlugs": ["ripgrep", "bun"]
   }
 ]
