@@ -6,7 +6,9 @@ export type SocialLink = {
   icon: SocialIcon
 }
 
+export const repoUrl = 'https://github.com/dante2182/rewrit'
+
 export const socialLinks: SocialLink[] = [
-  { label: 'GitHub', href: 'https://github.com/dante2182/rewrit', icon: 'github' },
+  { label: 'GitHub', href: repoUrl, icon: 'github' },
   { label: 'X', href: 'https://x.com/dani218002', icon: 'x' }
 ]
