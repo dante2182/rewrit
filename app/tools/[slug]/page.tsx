@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { Suspense } from 'react'
 import BenchmarkBar from '@/components/tools/BenchmarkBar'
 import RelatedTools from '@/components/tools/RelatedTools'
 import ToolAbout from '@/components/tools/ToolAbout'
@@ -27,8 +26,6 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   }
 }
 
-// Con `cacheComponents`, leer `params` es acceso a datos de request: por eso vive
-// dentro de <Suspense>. El shell (el enlace de volver) queda estático.
 async function ToolDetails({ params }: Pick<ToolPageProps, 'params'>) {
   const { slug } = await params
   const tool = getTool(slug)
@@ -66,16 +63,7 @@ export default function ToolPage({ params }: ToolPageProps) {
         Volver al directorio
       </Link>
 
-      <Suspense
-        fallback={
-          <div role="status" aria-label="Cargando herramienta" className="mt-6 space-y-8">
-            <div className="h-24 animate-pulse rounded-lg border bg-muted/40" />
-            <div className="h-64 animate-pulse rounded-lg border bg-muted/40" />
-          </div>
-        }
-      >
-        <ToolDetails params={params} />
-      </Suspense>
+      <ToolDetails params={params} />
     </div>
   )
 }
