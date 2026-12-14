@@ -6,11 +6,6 @@ export type Benchmark = {
   ratioPercent: number
 }
 
-export type InstallOption = {
-  label: string
-  command?: string
-}
-
 export type ToolSpecs = {
   license?: string
   platforms?: string[]
@@ -32,7 +27,6 @@ export type Tool = {
   benchmark?: Benchmark
   advantages?: string[]
   specs?: ToolSpecs
-  install?: InstallOption[]
   relatedSlugs?: string[]
 }
 

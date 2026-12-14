@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'REWRIT',
+  title: { default: 'REWRIT', template: '%s · rewrit' },
   description: 'Handpicked software rewritten in fast languages'
 }
 

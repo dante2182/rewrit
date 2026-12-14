@@ -24,7 +24,6 @@ const TEMPLATE = `{
     "repoUrl": "https://github.com/owner/my-tool",
     "websiteUrl": "https://example.com"
   },
-  "install": [{ "label": "Homebrew", "command": "brew install my-tool" }],
   "relatedSlugs": []
 }`
 

@@ -7,9 +7,11 @@ import LanguageBadge from './LanguageBadge'
 
 type ToolCardProps = {
   tool: Tool
+  /** Nivel de encabezado del nombre, según el contexto donde se renderice. */
+  headingAs?: 'h2' | 'h3'
 }
 
-export default function ToolCard({ tool }: ToolCardProps) {
+export default function ToolCard({ tool, headingAs: Heading = 'h2' }: ToolCardProps) {
   return (
     <article className="group relative flex min-h-44 flex-col rounded-xl border border-border/70 bg-card/55 p-5 text-left">
       <div className="mb-4 flex items-start justify-between gap-3">
@@ -32,11 +34,11 @@ export default function ToolCard({ tool }: ToolCardProps) {
           </div>
 
           <div className="min-w-0">
-            <h2 className="truncate text-base font-bold tracking-tight text-foreground">
+            <Heading className="truncate text-base font-bold tracking-tight text-foreground">
               <Link href={`/tools/${tool.slug}`} className="after:absolute after:inset-0">
                 {tool.name}
               </Link>
-            </h2>
+            </Heading>
             {tool.speedupBadge && (
               <span className="mt-1 block text-[11px] font-bold text-orange-400">
                 {tool.speedupBadge}

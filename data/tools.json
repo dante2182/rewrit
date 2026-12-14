@@ -29,11 +29,6 @@
       "repoUrl": "https://github.com/biomejs/biome",
       "websiteUrl": "https://biomejs.dev"
     },
-    "install": [
-      { "label": "pnpm", "command": "pnpm add -D -E @biomejs/biome" },
-      { "label": "Homebrew", "command": "brew install biome" },
-      { "label": "Standalone", "command": "curl -fsSL https://biomejs.dev/install | bash" }
-    ],
     "relatedSlugs": ["ruff", "bun"]
   },
   {
@@ -66,11 +61,6 @@
       "repoUrl": "https://github.com/oven-sh/bun",
       "websiteUrl": "https://bun.sh"
     },
-    "install": [
-      { "label": "cURL", "command": "curl -fsSL https://bun.com/install | bash" },
-      { "label": "Homebrew", "command": "brew install oven-sh/bun/bun" },
-      { "label": "npm", "command": "npm install -g bun" }
-    ],
     "relatedSlugs": ["biome", "caddy"]
   },
   {
@@ -93,11 +83,6 @@
       "repoUrl": "https://github.com/starship/starship",
       "websiteUrl": "https://starship.rs"
     },
-    "install": [
-      { "label": "curl", "command": "curl -sS https://starship.rs/install.sh | sh" },
-      { "label": "Homebrew", "command": "brew install starship" },
-      { "label": "Winget", "command": "winget install --id Starship.Starship" }
-    ],
     "relatedSlugs": ["ripgrep", "bun"]
   }
 ]
