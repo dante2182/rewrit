@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { ViewTransition } from 'react'
 import { getCategoryName } from '@/lib/tools'
 import type { Tool } from '@/types/tool'
 import { formatStars } from '@/utils/format'
@@ -16,29 +17,33 @@ export default function ToolCard({ tool, headingAs: Heading = 'h2' }: ToolCardPr
     <article className="group relative flex min-h-44 flex-col rounded-xl border border-border/70 bg-card/55 p-5 text-left">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-border/70 bg-background/40 p-2">
-            {tool.logo ? (
-              <Image
-                src={tool.logo}
-                alt=""
-                width={32}
-                height={32}
-                unoptimized
-                className="size-full object-contain"
-              />
-            ) : (
-              <span aria-hidden="true" className="text-sm font-bold text-orange-400">
-                {tool.name.charAt(0)}
-              </span>
-            )}
-          </div>
+          <ViewTransition name={`tool-logo-${tool.slug}`} share="morph" default="none">
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-border/70 bg-background/40 p-2">
+              {tool.logo ? (
+                <Image
+                  src={tool.logo}
+                  alt=""
+                  width={32}
+                  height={32}
+                  unoptimized
+                  className="size-full object-contain"
+                />
+              ) : (
+                <span aria-hidden="true" className="text-sm font-bold text-orange-400">
+                  {tool.name.charAt(0)}
+                </span>
+              )}
+            </div>
+          </ViewTransition>
 
           <div className="min-w-0">
-            <Heading className="truncate text-base font-bold tracking-tight text-foreground">
-              <Link href={`/tools/${tool.slug}`} className="after:absolute after:inset-0">
-                {tool.name}
-              </Link>
-            </Heading>
+            <ViewTransition name={`tool-name-${tool.slug}`} share="morph" default="none">
+              <Heading className="truncate text-base font-bold tracking-tight text-foreground">
+                <Link href={`/tools/${tool.slug}`} className="after:absolute after:inset-0">
+                  {tool.name}
+                </Link>
+              </Heading>
+            </ViewTransition>
             {tool.speedupBadge && (
               <span className="mt-1 block text-[11px] font-bold text-orange-400">
                 {tool.speedupBadge}

@@ -39,6 +39,24 @@
 }
 
 /* ==========================================================================
+   View transitions (morph card -> detalle)
+   ========================================================================== */
+::view-transition-group(.morph) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+
+@keyframes via-blur {
+  30% {
+    filter: blur(2px);
+  }
+}
+
+/* ==========================================================================
    Border beam (CSS puro, sin JS)
    El contenedor aporta el radio; el frame recorta el gradiente a un anillo
    de `--beam-width` píxeles y el spinner lo hace girar con transform.
@@ -86,6 +104,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .border-beam-spinner {
+    animation: none;
+  }
+
+  ::view-transition-group(.morph),
+  ::view-transition-image-pair(.morph),
+  ::view-transition-old(.morph),
+  ::view-transition-new(.morph) {
     animation: none;
   }
 }
