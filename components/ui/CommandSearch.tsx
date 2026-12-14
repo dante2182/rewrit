@@ -1,8 +1,18 @@
+import type { RefObject } from 'react'
+
 type CommandSearchProps = {
   className?: string
+  value: string
+  onChange: (value: string) => void
+  inputRef?: RefObject<HTMLInputElement | null>
 }
 
-export default function CommandSearch({ className = '' }: CommandSearchProps) {
+export default function CommandSearch({
+  className = '',
+  value,
+  onChange,
+  inputRef
+}: CommandSearchProps) {
   return (
     <div className={`group relative w-full ${className}`}>
       <svg
@@ -18,10 +28,13 @@ export default function CommandSearch({ className = '' }: CommandSearchProps) {
       </svg>
 
       <input
+        ref={inputRef}
         id="search"
         type="search"
-        aria-label="Search tools"
-        placeholder="Search tools or what they replace"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        aria-label="Buscar herramientas"
+        placeholder="Busca una herramienta o qué reemplaza"
         autoComplete="off"
         spellCheck={false}
         enterKeyHint="search"

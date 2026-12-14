@@ -22,21 +22,5 @@
     "badgeBg": "rgba(250, 204, 21, 0.12)",
     "badgeBorder": "rgba(250, 204, 21, 0.30)",
     "description": "Control manual de memoria, cero dependencias ocultas y velocidad extrema."
-  },
-  {
-    "slug": "cpp",
-    "name": "C++",
-    "accentColor": "#60A5FA",
-    "badgeBg": "rgba(96, 165, 250, 0.12)",
-    "badgeBorder": "rgba(96, 165, 250, 0.30)",
-    "description": "Optimización de bajo nivel y máximo aprovechamiento del hardware."
-  },
-  {
-    "slug": "c",
-    "name": "C",
-    "accentColor": "#94A3B8",
-    "badgeBg": "rgba(148, 163, 184, 0.12)",
-    "badgeBorder": "rgba(148, 163, 184, 0.30)",
-    "description": "Minima huella en memoria y ejecución directa sobre el sistema operativo."
   }
 ]

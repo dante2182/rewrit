@@ -1,5 +1,5 @@
-import CommandSearch from '../ui/CommandSearch'
-import FilterBar from './FilterBar'
+import { getCategories, getLanguages, getTools } from '@/lib/tools'
+import ToolsExplorer from './ToolsExplorer'
 
 export default function Hero() {
   return (
@@ -15,8 +15,7 @@ export default function Hero() {
           Handpicked software rewritten in fast languages (Rust, Go, Zig)
         </p>
       </div>
-      <CommandSearch className="max-w-2xl" />
-      <FilterBar />
+      <ToolsExplorer tools={getTools()} categories={getCategories()} languages={getLanguages()} />
     </section>
   )
 }
