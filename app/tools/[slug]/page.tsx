@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -63,7 +64,9 @@ export default function ToolPage({ params }: ToolPageProps) {
         Volver al directorio
       </Link>
 
-      <ToolDetails params={params} />
+      <Suspense fallback={<div className="mt-6 h-96 animate-pulse rounded-xl bg-muted/40" />}>
+        <ToolDetails params={params} />
+      </Suspense>
     </div>
   )
 }
