@@ -107,7 +107,9 @@ public/logos/  Logos de las herramientas
     "repoUrl": "https://github.com/owner/my-tool",
     "websiteUrl": "https://example.com"
   },
-  "relatedSlugs": []
+  "relatedSlugs": [],
+  "logoLight": "/light/applogo.svg",
+  "logoDark": "/dark/applogo.svg"
 }
 ```
 
