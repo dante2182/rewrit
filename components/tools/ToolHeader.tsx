@@ -1,7 +1,7 @@
-import Image from 'next/image'
 import { ViewTransition } from 'react'
 import type { Tool } from '@/types/tool'
 import LanguageBadge from './LanguageBadge'
+import ToolLogo from './ToolLogo'
 
 type ToolHeaderProps = {
   tool: Tool
@@ -12,13 +12,11 @@ export default function ToolHeader({ tool }: ToolHeaderProps) {
     <header className="flex items-start gap-4 border-b border-border/70 pb-8">
       <ViewTransition name={`tool-logo-${tool.slug}`} share="morph" default="none">
         <div className="flex size-16 shrink-0 items-center justify-center rounded-2xl border border-border/70 bg-background/40 p-3">
-          {tool.logo ? (
-            <Image
-              src={tool.logo}
+          {tool.logo || tool.logoLight || tool.logoDark ? (
+            <ToolLogo
+              tool={tool}
+              size={40}
               alt={`Logo de ${tool.name}`}
-              width={40}
-              height={40}
-              unoptimized
               className="size-full object-contain"
             />
           ) : (

@@ -17,7 +17,12 @@ export type ToolSpecs = {
 export type Tool = {
   slug: string
   name: string
+  /** Fallback logo (se usa en ambos temas si no hay variante específica). */
   logo?: string
+  /** Logo para tema claro (fondo claro). */
+  logoLight?: string
+  /** Logo para tema oscuro (fondo oscuro). */
+  logoDark?: string
   tagline: string
   description: string
   language?: string

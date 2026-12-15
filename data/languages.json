@@ -22,5 +22,13 @@
     "badgeBg": "rgba(250, 204, 21, 0.12)",
     "badgeBorder": "rgba(250, 204, 21, 0.30)",
     "description": "Control manual de memoria, cero dependencias ocultas y velocidad extrema."
+  },
+  {
+    "slug": "c",
+    "name": "C / C++",
+    "accentColor": "#60A5FA",
+    "badgeBg": "rgba(96,165,250,0.12)",
+    "badgeBorder": "rgba(96,165,250,0.30)",
+    "description": "Control manual de memoria, alto rendimiento y programación a bajo nivel."
   }
 ]

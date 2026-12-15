@@ -2,7 +2,6 @@
   {
     "slug": "biome",
     "name": "Biome",
-    "logo": "/logos/biome.svg",
     "tagline": "Formateador, linter y toolchain todo en uno para JavaScript, TypeScript, JSON y CSS.",
     "description": "Construido en Rust desde cero, Biome unifica el formateo y el análisis estático en un solo binario con AST compartido, eliminando la lentitud y los conflictos de configuración entre múltiples herramientas en Node.js.",
     "language": "rust",
@@ -29,12 +28,13 @@
       "repoUrl": "https://github.com/biomejs/biome",
       "websiteUrl": "https://biomejs.dev"
     },
-    "relatedSlugs": ["ruff", "bun"]
+    "relatedSlugs": ["ruff", "bun"],
+    "logoLight": "/light/biome.svg",
+    "logoDark": "/dark/biome.svg"
   },
   {
     "slug": "bun",
     "name": "Bun",
-    "logo": "/logos/bun.svg",
     "tagline": "Runtime de JavaScript/TypeScript, bundler, test runner y gestor de paquetes todo en uno.",
     "description": "Desarrollado en Zig sobre el motor JavaScriptCore de Apple, Bun está diseñado para ofrecer tiempos de arranque casi instantáneos, instalación de paquetes ultra veloz y ejecución nativa de TypeScript y JSX.",
     "language": "zig",
@@ -61,7 +61,9 @@
       "repoUrl": "https://github.com/oven-sh/bun",
       "websiteUrl": "https://bun.sh"
     },
-    "relatedSlugs": ["biome", "caddy"]
+    "relatedSlugs": ["biome", "caddy"],
+    "logoLight": "/light/bun.svg",
+    "logoDark": "/dark/bun.svg"
   },
   {
     "slug": "starship",
@@ -71,6 +73,8 @@
     "language": "rust",
     "category": "cli-terminal",
     "replaces": ["Powerlevel10k", "Oh My Zsh themes"],
+    "speedupBadge": null,
+    "benchmark": null,
     "advantages": [
       "Funciona con múltiples shells mediante una única configuración.",
       "Mantiene una salida rápida incluso en repositorios grandes.",
@@ -80,9 +84,350 @@
     "specs": {
       "license": "ISC",
       "platforms": ["Linux", "macOS", "Windows"],
+      "githubStars": null,
       "repoUrl": "https://github.com/starship/starship",
       "websiteUrl": "https://starship.rs"
     },
-    "relatedSlugs": ["ripgrep", "bun"]
+    "relatedSlugs": ["ripgrep", "bun"],
+    "logoLight": "/light/starship.svg",
+    "logoDark": "/dark/starship.svg"
+  },
+  {
+    "slug": "zed",
+    "name": "Zed",
+    "tagline": "Editor de código multijugador de alto rendimiento desarrollado en Rust.",
+    "description": "Un editor de código de última generación creado por los desarrolladores de Atom y Tree-sitter. Desarrollado desde cero en Rust con un motor de interfaz de usuario personalizado acelerado por GPU (GPUI), ofrece inicio instantáneo, bajo consumo de memoria, flujos de trabajo nativos con agentes de IA y edición colaborativa en tiempo real.",
+    "language": "rust",
+    "category": "Code Editor",
+    "replaces": ["VS code", "Sublime Text", "Atom"],
+    "speedupBadge": null,
+    "benchmark": null,
+    "advantages": [
+      "Renderizado acelerado por GPU a 120 FPS con latencia de entrada casi nula",
+      "Consumo de RAM y CPU significativamente menor que los editores basados ​​en Electron",
+      "Colaboración multijugador y uso compartido de pantalla integrados",
+      "Soporte nativo para agentes de codificación de IA, servidores MCP y combinaciones de teclas de Vim"
+    ],
+    "specs": {
+      "license": "GPL-3.0-or-later",
+      "platforms": ["Linux", "macOS", "Windows"],
+      "githubStars": null,
+      "repoUrl": "https://github.com/zed-industries/zed",
+      "websiteUrl": "https://zed.dev"
+    },
+    "relatedSlugs": ["helix", "lapce"],
+    "logoLight": "/light/zed.svg",
+    "logoDark": "/dark/zed.svg"
+  },
+  {
+    "slug": "rscode",
+    "name": "RSCode",
+    "tagline": "Visual Studio Code, reconstruido en Rust",
+    "description": "Una versión de Visual Studio Code desarrollada de forma nativa en Rust y construida sobre GPUI, que sustituye a Electron conservando tus configuraciones, atajos de teclado y temas actuales. Ejecuta extensiones de VS Code sin modificaciones a través de Bun y Open VSX, ofreciendo un inicio mucho más rápido y un menor consumo de memoria, todo ello sin telemetría.",
+    "language": "rust",
+    "category": "Code Editor",
+    "replaces": ["VS Code", "Sublime Text", "Atom"],
+    "speedupBadge": "5.3x más rápido",
+    "benchmark": {
+      "metricLabel": "Apertura lista para trabajar del código fuente de VS Code",
+      "toolTime": "2.3s",
+      "originalTime": "12.2s",
+      "originalName": "VS Code 1.150.0",
+      "ratioPercent": 19
+    },
+    "advantages": [
+      "Se inicia más de 5 veces más rápido que VS Code y consume aproximadamente un 80 % menos de memoria RAM",
+      "Interfaz de usuario nativa acelerada por GPU, desarrollada sobre GPUI en lugar de Electron",
+      "Ejecuta extensiones de VS Code sin modificaciones mediante Bun y Open VSX",
+      "Sin telemetría y con una importación fluida de la configuración y los atajos de teclado existentes de VS Code"
+    ],
+    "specs": {
+      "license": "Apache-2.0",
+      "platforms": ["Linux", "macOS", "Windows"],
+      "githubStars": null,
+      "repoUrl": "https://github.com/rokartur/rscode",
+      "websiteUrl": "https://www.rscode.dev/"
+    },
+    "relatedSlugs": ["zed", "lapce", "helix"]
+  },
+  {
+    "slug": "lapce",
+    "name": "Lapce",
+    "tagline": "Editor de código ultrarrápido y potente escrito en Rust",
+    "description": "Un editor de código de código abierto con interfaz gráfica nativa acelerada por GPU (basada en Floem y wgpu). Combina la productividad de editores modernos con una latencia mínima, soporte integrado para LSP, edición modal estilo Vim, desarrollo remoto nativo y un sistema de plugins en WASI.",
+    "language": "rust",
+    "category": "Editor de código",
+    "replaces": ["VS Code", "Sublime Text", "Atom"],
+    "speedupBadge": null,
+    "benchmark": null,
+    "advantages": [
+      "Renderizado nativo acelerado por GPU con respuesta instantánea en cada pulsación",
+      "Soporte nativo para desarrollo remoto inspirada en entornos en la nube",
+      "Edición modal integrada estilo Vim sin necesidad de extensiones adicionales",
+      "Sistema de plugins basado en WASI que permite escribir extensiones en múltiples lenguajes"
+    ],
+    "specs": {
+      "license": "Apache-2.0",
+      "platforms": ["Linux", "macOS", "Windows"],
+      "githubStars": null,
+      "repoUrl": "https://github.com/lapce/lapce",
+      "websiteUrl": "https://lap.dev/lapce/"
+    },
+    "relatedSlugs": ["zed", "rscode", "helix"],
+    "logoLight": "/light/lapce.svg",
+    "logoDark": "/dark/lapce.svg"
+  },
+  {
+    "slug": "helix",
+    "name": "Helix",
+    "tagline": "Editor de texto modal posmoderno para terminal escrito en Rust",
+    "description": "Un editor de código modal basado en terminal inspirado en Kakoune y Neovim. Viene listo para usar desde el primer momento con resaltado de sintaxis mediante Tree-sitter, soporte nativo para múltiples cursores y servidores de lenguaje (LSP) integrados sin necesidad de configuraciones complejas.",
+    "language": "rust",
+    "category": "Editor de código",
+    "replaces": ["Vim", "Neovim", "Nano"],
+    "speedupBadge": null,
+    "benchmark": null,
+    "advantages": [
+      "Listo para usar sin plugins: incluye LSP, Tree-sitter y autocompletado de fábrica",
+      "Edición modal eficiente basada en selección primero y acción después",
+      "Soporte nativo para múltiples cursores y manipulación estructural del código",
+      "Consumo mínimo de recursos al ejecutarse directamente en la terminal"
+    ],
+    "specs": {
+      "license": "MPL-2.0",
+      "platforms": ["Linux", "macOS", "Windows"],
+      "githubStars": null,
+      "repoUrl": "https://github.com/helix-editor/helix",
+      "websiteUrl": "https://helix-editor.com"
+    },
+    "relatedSlugs": ["zed", "lapce", "rscode"],
+    "logoLight": "/light/helix.svg",
+    "logoDark": "/dark/helix.svg"
+  },
+  {
+    "slug": "ghostty",
+    "name": "Ghostty",
+    "tagline": "Emulador de terminal multiplataforma rápido y nativo acelerado por GPU",
+    "description": "Un emulador de terminal moderno creado por Mitchell Hashimoto y escrito principalmente en Zig (con Swift en macOS). Ofrece una experiencia de interfaz gráfica 100% nativa en cada sistema operativo, renderizado acelerado por GPU y compatibilidad completa con protocolos modernos sin requerir configuraciones complejas.",
+    "language": "zig",
+    "category": "Terminal",
+    "replaces": ["iTerm2", "Alacritty", "Kitty"],
+    "speedupBadge": null,
+    "benchmark": null,
+    "advantages": [
+      "Interfaz de usuario nativa del sistema operativo (SwiftUI en macOS y GTK4 en Linux)",
+      "Renderizado acelerado por GPU con alto rendimiento y baja latencia",
+      "Funciona listo para usar con temas, pestañas y paneles divididos integrados",
+      "Arquitectura modular basada en libghostty reutilizable en otros proyectos"
+    ],
+    "specs": {
+      "license": "MIT",
+      "platforms": ["Linux", "macOS"],
+      "githubStars": null,
+      "repoUrl": "https://github.com/ghostty-org/ghostty",
+      "websiteUrl": "https://ghostty.org/"
+    },
+    "relatedSlugs": ["warp", "pexer", "terax"],
+    "logoLight": "/light/ghostty.svg",
+    "logoDark": "/dark/ghostty.svg"
+  },
+  {
+    "slug": "warp",
+    "name": "Warp",
+    "tagline": "Terminal moderna impulsada por IA y entorno de desarrollo agéntico en Rust",
+    "description": "Un emulador de terminal acelerado por GPU y escrito en Rust que reinventa la línea de comandos agrupando comandos y salidas en bloques navegables. Incluye edición estilo IDE, flujos de trabajo colaborativos y agentes de inteligencia artificial integrados para generar, depurar y ejecutar tareas.",
+    "language": "rust",
+    "category": "Terminal",
+    "replaces": ["iTerm2", "Windows Terminal", "GNOME Terminal"],
+    "speedupBadge": null,
+    "benchmark": null,
+    "advantages": [
+      "Agrupa cada comando y su salida en bloques independientes fáciles de copiar y compartir",
+      "Agentes de IA integrados que explican errores y generan comandos en lenguaje natural",
+      "Entrada de texto tipo editor de código con soporte para cursores múltiples y autocompletado",
+      "Cliente de código abierto bajo AGPL-3.0 con renderizado rápido en Rust"
+    ],
+    "specs": {
+      "license": "AGPL-3.0",
+      "platforms": ["Linux", "macOS", "Windows"],
+      "githubStars": null,
+      "repoUrl": "https://github.com/warpdotdev/warp",
+      "websiteUrl": "https://www.warp.dev/"
+    },
+    "relatedSlugs": ["ghostty", "terax", "pexer"],
+    "logoLight": "/light/warp.svg",
+    "logoDark": "/dark/warp.svg"
+  },
+  {
+    "slug": "pexer",
+    "name": "Pexer",
+    "tagline": "Terminal nativa ultrarrápida con espacios de trabajo, paneles y sesiones remotas",
+    "description": "Un emulador de terminal moderno y ligero con renderizado nativo acelerado por GPU (OpenGL/EGL). Está diseñado para gestionar múltiples espacios de trabajo, divisiones en paneles y sesiones persistentes en servidores remotos mediante su demonio integrado pexerd.",
+    "language": "c",
+    "category": "Terminal",
+    "replaces": ["Windows Terminal", "tmux", "PuTTY"],
+    "speedupBadge": null,
+    "benchmark": null,
+    "advantages": [
+      "Aplicación nativa ligera con renderizado acelerado por OpenGL/EGL",
+      "Gestión integrada de espacios de trabajo y paneles divididos sin herramientas externas",
+      "Soporte para sesiones remotas persistentes mediante su propio demonio pexerd",
+      "Multiplataforma con soporte en Windows, Linux (X11/Wayland) y macOS"
+    ],
+    "specs": {
+      "license": "Propietaria (Freemium)",
+      "platforms": ["Linux", "macOS", "Windows"],
+      "githubStars": null,
+      "repoUrl": "",
+      "websiteUrl": "https://pexer.modhyt.org/"
+    },
+    "relatedSlugs": ["ghostty", "warp", "terax"]
+  },
+  {
+    "slug": "terax",
+    "name": "Terax",
+    "tagline": "Espacio de trabajo de desarrollo ultraligero centrado en terminal e IA",
+    "description": "Un entorno de desarrollo ligero (7 MB) centrado en la terminal con arranque en frío de 300 ms, construido con Tauri (Rust) y SolidJS. Combina emulación de terminal basada en libghostty-vt, editor integrado, vista previa web en vivo y agentes de IA tanto en la nube como locales sin telemetría.",
+    "language": "rust",
+    "category": "Terminal",
+    "replaces": ["Warp", "Cursor", "iTerm2"],
+    "speedupBadge": null,
+    "benchmark": null,
+    "advantages": [
+      "Tamaño ultraligero de solo 7 MB en disco con arranque en frío de 300 ms",
+      "Soporte para modelos de IA locales (Ollama, LM Studio) y en la nube con claves propias (BYOK)",
+      "Incluye editor de código, vista previa web en vivo y entrada por voz integrados",
+      "Código abierto bajo licencia Apache-2.0 y sin recolección de telemetría"
+    ],
+    "specs": {
+      "license": "Apache-2.0",
+      "platforms": ["Linux", "macOS", "Windows"],
+      "githubStars": null,
+      "repoUrl": "https://github.com/crynta/terax-ai",
+      "websiteUrl": "https://terax.app/"
+    },
+    "relatedSlugs": ["warp", "ghostty", "pexer"]
+  },
+  {
+    "slug": "rustyfiles",
+    "name": "RustyFiles",
+    "tagline": "Gestor de archivos ultrarrápido que nunca se congela, escrito en Rust",
+    "description": "Un explorador de archivos nativo de escritorio diseñado para ofrecer rendimiento instantáneo incluso en carpetas con cientos de miles de archivos. Incluye pestañas, doble panel, exploración de archivos comprimidos como carpetas, vistas previas tipo Quick Look y un motor de copia propio.",
+    "language": "rust",
+    "category": "Gestor de archivos",
+    "replaces": ["Explorador de archivos de Windows", "Finder", "Files"],
+    "speedupBadge": "19x más rápido",
+    "benchmark": {
+      "metricLabel": "Apertura de una carpeta con 100,000 archivos",
+      "toolTime": "52ms",
+      "originalTime": "972ms",
+      "originalName": "Explorador de archivos de Windows",
+      "ratioPercent": 5
+    },
+    "advantages": [
+      "Abre carpetas con más de 100,000 archivos hasta 11 veces más rápido que el Explorador de Windows",
+      "Navegación fluida con pestañas, vista de doble panel y un Dock integrado",
+      "Abre archivos comprimidos (ZIP, RAR, 7z) directamente como si fueran carpetas normales",
+      "Vistas previas instantáneas al estilo Quick Look y motor propio de transferencia de archivos"
+    ],
+    "specs": {
+      "license": "MIT",
+      "platforms": ["macOS", "Windows"],
+      "githubStars": null,
+      "repoUrl": "https://github.com/gelenmedya/rustyfiles",
+      "websiteUrl": "https://rustyfiles.com"
+    },
+    "relatedSlugs": ["zed", "rscode", "dbdelve"]
+  },
+  {
+    "slug": "sonora",
+    "name": "Sonora",
+    "tagline": "Cliente de música nativo y unificado construido con Rust y GPUI",
+    "description": "Un reproductor de música de escritorio rápido y ligero desarrollado con el motor gráfico GPUI. Permite centralizar en una sola interfaz nativa tu biblioteca local junto con servicios como Spotify, Apple Music, YouTube Music, SoundCloud y servidores Subsonic o Navidrome.",
+    "language": "rust",
+    "category": "Reproductor de música",
+    "replaces": ["Spotify", "Apple Music", "iTunes"],
+    "speedupBadge": null,
+    "benchmark": null,
+    "advantages": [
+      "Interfaz nativa acelerada por GPU (GPUI) con bajo consumo de memoria",
+      "Unifica música local y múltiples servicios de streaming en una sola aplicación",
+      "Soporte nativo para servidores autohospedados compatibles con OpenSubsonic y Navidrome",
+      "Código abierto bajo licencia GPL-3.0 con sesiones sincronizadas entre dispositivos"
+    ],
+    "specs": {
+      "license": "GPL-3.0-or-later",
+      "platforms": ["Linux", "macOS", "Windows"],
+      "githubStars": null,
+      "repoUrl": "https://github.com/sonorahq/sonora",
+      "websiteUrl": "https://sonorahq.org/"
+    },
+    "relatedSlugs": ["zed", "dbdelve", "rustyfiles"],
+    "logoLight": "/light/sonora.svg",
+    "logoDark": "/dark/sonora.svg"
+  },
+  {
+    "slug": "kiri",
+    "name": "Kiri",
+    "tagline": "Runtime de contenedores ligero y rápido en Rust como alternativa a Docker Desktop",
+    "description": "Un motor de contenedores de código abierto escrito en Rust que implementa la API de Docker Engine. Permite usar el CLI de Docker, Docker Compose y buildx sin cambios, ofreciendo tiempos de arranque de milisegundos y un consumo mínimo de recursos en escritorio.",
+    "language": "rust",
+    "category": "Contenedores y DevOps",
+    "replaces": ["Docker Desktop", "OrbStack", "Rancher Desktop"],
+    "speedupBadge": "83x más rápido",
+    "benchmark": {
+      "metricLabel": "Arranque de contenedor vía Docker Engine API",
+      "toolTime": "2.55ms",
+      "originalTime": "213ms",
+      "originalName": "Docker Desktop",
+      "ratioPercent": 2
+    },
+    "advantages": [
+      "Compatible al 100% con los comandos existentes de docker, Compose y buildx",
+      "Latencia de API decenas de veces menor que Docker Desktop y OrbStack",
+      "Código abierto bajo Apache-2.0 y gratuito incluso para uso comercial en empresas",
+      "Incluye su propio motor de construcción (Kiri Forge) y soporte multiplataforma nativo"
+    ],
+    "specs": {
+      "license": "Apache-2.0",
+      "platforms": ["Linux", "macOS", "Windows"],
+      "githubStars": null,
+      "repoUrl": "https://github.com/libracoder/kiri",
+      "websiteUrl": "https://runkiri.com"
+    },
+    "relatedSlugs": ["dbdelve", "ghostty", "terax"],
+    "logoLight": "/light/kiri.svg",
+    "logoDark": "/dark/kiri.svg"
+  },
+  {
+    "slug": "dbdelve",
+    "name": "DBDelve",
+    "tagline": "Cliente de bases de datos rápido, ligero y nativo creado con Rust y GPUI",
+    "description": "Un cliente gráfico de bases de datos de código abierto que evita la sobrecarga de Electron y la máquina virtual de Java. Soporta múltiples motores como PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, Snowflake y MongoDB, iniciando en ~1 segundo con desplazamiento fluido a 120 FPS.",
+    "language": "rust",
+    "category": "Bases de datos",
+    "replaces": ["DBeaver", "TablePlus", "DataGrip"],
+    "speedupBadge": "4.7x arranque",
+    "benchmark": {
+      "metricLabel": "Tiempo de lanzamiento en PostgreSQL",
+      "toolTime": "1.1s",
+      "originalTime": "5.2s",
+      "originalName": "DBeaver 25.3.1",
+      "ratioPercent": 21
+    },
+    "advantages": [
+      "Arranca en ~1.1 segundos y consume ~133 MB de RAM en reposo (5 veces menos que DBeaver)",
+      "Renderizado nativo con GPUI capaz de desplazar tablas de 1 millón de filas a 120 FPS",
+      "Compatible con 7 motores de bases de datos principales sin límites de pestañas ni suscripciones",
+      "Importación directa de conexiones existentes desde DBeaver y TablePlus"
+    ],
+    "specs": {
+      "license": "GPL-3.0",
+      "platforms": ["Linux", "macOS", "Windows"],
+      "githubStars": null,
+      "repoUrl": "https://github.com/ShayanAbbas1/dbdelve",
+      "websiteUrl": "https://dbdelve.github.io/"
+    },
+    "relatedSlugs": ["zed", "kiri", "sonora"]
   }
 ]

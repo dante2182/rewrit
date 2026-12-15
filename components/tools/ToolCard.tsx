@@ -1,10 +1,10 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { ViewTransition } from 'react'
 import { getCategoryName } from '@/lib/tools'
 import type { Tool } from '@/types/tool'
 import { formatStars } from '@/utils/format'
 import LanguageBadge from './LanguageBadge'
+import ToolLogo from './ToolLogo'
 
 type ToolCardProps = {
   tool: Tool
@@ -19,15 +19,8 @@ export default function ToolCard({ tool, headingAs: Heading = 'h2' }: ToolCardPr
         <div className="flex min-w-0 items-center gap-3">
           <ViewTransition name={`tool-logo-${tool.slug}`} share="morph" default="none">
             <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-border/70 bg-background/40 p-2">
-              {tool.logo ? (
-                <Image
-                  src={tool.logo}
-                  alt=""
-                  width={32}
-                  height={32}
-                  unoptimized
-                  className="size-full object-contain"
-                />
+              {tool.logo || tool.logoLight || tool.logoDark ? (
+                <ToolLogo tool={tool} size={32} className="size-full object-contain" />
               ) : (
                 <span aria-hidden="true" className="text-sm font-bold text-orange-400">
                   {tool.name.charAt(0)}
