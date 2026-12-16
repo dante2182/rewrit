@@ -14,7 +14,9 @@ export default function ToolSpecsCard({ tool }: ToolSpecsCardProps) {
     { label: 'Reemplaza', value: tool.replaces?.join(', ') },
     {
       label: 'Estrellas',
-      value: tool.specs?.githubStars !== undefined ? formatStars(tool.specs.githubStars) : undefined
+      value: typeof tool.specs?.githubStars === 'number'
+        ? formatStars(tool.specs.githubStars)
+        : undefined
     }
   ].filter((row): row is { label: string; value: string } => Boolean(row.value))
 

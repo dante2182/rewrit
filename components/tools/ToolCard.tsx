@@ -58,7 +58,7 @@ export default function ToolCard({ tool, headingAs: Heading = 'h2' }: ToolCardPr
       ) : null}
 
       <div className="flex items-center gap-3 border-t border-border/70 pt-3 text-[11px] text-muted-foreground">
-        {tool.specs?.githubStars !== undefined && (
+        {typeof tool.specs?.githubStars === 'number' && (
           <span>⭐ {formatStars(tool.specs.githubStars)}</span>
         )}
         <span>{getCategoryName(tool.category)}</span>

@@ -9,7 +9,7 @@ export type Benchmark = {
 export type ToolSpecs = {
   license?: string
   platforms?: string[]
-  githubStars?: number
+  githubStars?: number | null
   repoUrl?: string
   websiteUrl?: string
 }
@@ -28,8 +28,8 @@ export type Tool = {
   language?: string
   category: string
   replaces?: string[]
-  speedupBadge?: string
-  benchmark?: Benchmark
+  speedupBadge?: string | null
+  benchmark?: Benchmark | null
   advantages?: string[]
   specs?: ToolSpecs
   relatedSlugs?: string[]
